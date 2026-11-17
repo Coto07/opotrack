@@ -2,6 +2,7 @@
 
 namespace Database\Seeders;
 
+use App\Models\Rol;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -15,11 +16,14 @@ class DatabaseSeeder extends Seeder
      */
     public function run(): void
     {
-        // User::factory(10)->create();
+        // 1.Roles
+        $this->call(RolSeeder::class);
 
-        User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
-        ]);
+    // 2. Usuario administrador inicial
+        $admin = User::firstOrNew(['email' => 'admin@opotrack.test']);
+        $admin->name = 'Administrador';
+        $admin->password = 'admin1234';
+        $admin->rol_id = Rol::where('nombre', 'admin')->value('id');
+        $admin->save();
     }
 }
