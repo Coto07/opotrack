@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\Admin\TemaController;
 
 // La página principal lleva al panel (si no hay sesión, al login)
 Route::get('/', function () {
@@ -31,5 +32,8 @@ Route::middleware('auth')->group(function () {
         Route::get('/', function () {
             return view('admin.inicio');
         })->name('inicio');
+
+        // CRUD de temas
+        Route::resource('temas', TemaController::class)->except(['show']);
     });
 });

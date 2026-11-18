@@ -1,0 +1,18 @@
+@extends('layouts.app')
+
+@section('contenido')
+<h1 class="h3 mb-3">Editar tema {{ $tema->numero }}</h1>
+
+<div class="card">
+    <div class="card-body">
+        <form action="{{ route('admin.temas.update', $tema) }}" method="POST">
+            @csrf
+            @method('PUT')
+            @include('admin.temas._form')
+
+            <button type="submit" class="btn btn-primary">Guardar cambios</button>
+            <a href="{{ route('admin.temas.index') }}" class="btn btn-secondary">Cancelar</a>
+        </form>
+    </div>
+</div>
+@endsection
