@@ -39,6 +39,21 @@
     </nav>
 
     <main class="container py-4">
+        {{-- Mensajes de éxito y error (vienen del controlador con ->with()) --}}
+        @if (session('exito'))
+            <div class="alert alert-success alert-dismissible fade show">
+                {{ session('exito') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
+        @if (session('error'))
+            <div class="alert alert-danger alert-dismissible fade show">
+                {{ session('error') }}
+                <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+            </div>
+        @endif
+
         @yield('contenido')
     </main>
 </body>

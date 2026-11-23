@@ -73,7 +73,8 @@ public function destroy(Tema $tema)
 {
     //No s epuede borrar un tema que tenga preguntas
     if ($tema->preguntas()->exists()) {
-        return back()->with('error', 'No se puede eliminar un tema que tiene preguntas. Elimina antes sus preguntas ');
+        return redirect()->route('admin.temas.index')
+    ->with('error', 'No se puede eliminar un tema que tiene preguntas. Elimina antes sus preguntas.');
     }
 
     $tema->delete();

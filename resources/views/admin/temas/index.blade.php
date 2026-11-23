@@ -40,7 +40,10 @@
                                 <span class="badge text-bg-success">Específico</span>
                             @endif
                         </td>
-                        <td class="text-center">{{ $tema->preguntas_count }}</td>
+                        {{-- Nº de preguntas: al pulsarlo lleva a las preguntas de este tema --}}
+                        <td class="text-center">
+                            <a href="{{ route('admin.preguntas.index', ['tema_id' => $tema->id]) }}">{{ $tema->preguntas_count }}</a>
+                        </td>
                         <td class="text-end">
                             <a href="{{ route('admin.temas.edit', $tema) }}" class="btn btn-sm btn-outline-primary">Editar</a>
 

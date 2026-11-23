@@ -26,4 +26,9 @@ class Pregunta extends Model
     {
         return $this->hasOne(Opcion::class)->where('es_correcta', true);
     }
+
+    public function tests()
+    {
+        return $this->belongsToMany(Test::class, 'test_pregunta');
+    }
 }
