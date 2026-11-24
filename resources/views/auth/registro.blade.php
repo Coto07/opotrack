@@ -24,6 +24,17 @@
                 @error('email') <div class="invalid-feedback">{{ $message }}</div> @enderror
             </div>
 
+             <div class="mb-3">
+                <label for="sexo" class="form-label">Sexo</label>
+                <select id="sexo" name="sexo" class="form-select @error('sexo') is-invalid @enderror" required>
+                    <option value="">-- Elige uno --</option>
+                    <option value="hombre" @selected(old('sexo') === 'hombre')>Hombre</option>
+                    <option value="mujer" @selected(old('sexo') === 'mujer')>Mujer</option>
+                </select>
+                <div class="form-text">Se usa para calcular la puntuación de las pruebas físicas.</div>
+                @error('sexo') <div class="invalid-feedback">{{ $message }}</div> @enderror
+            </div>
+
             <div class="mb-3">
                 <label for="password" class="form-label">Contraseña</label>
                 <input type="password" id="password" name="password"

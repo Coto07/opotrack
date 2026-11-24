@@ -25,16 +25,17 @@ class PruebaFisica extends Model
         return $this->hasMany(Marca::class);
     }
 
-    // Busca el tramo del baremo en el que cae la marca y devuelve su puntuación.
-    // Si la marca no entra en ningún tramo, devuelve null.
-    public function calcularPuntuacion(float $valor): ?float
+    
+    // Busca en el baremo los puntos que corresponden a una marca, según el sexo
+    public function calcularPuntuacion(float $valor, string $sexo): ?float
     {
-        $tramo = $this->baremos()
-        ->where('marca_min', '<=', $valor)
-        ->where('marca_max', '>=', $valor)
-        ->orderByDesc('puntuacion')
-        ->first();
+        $baremo = $this->baremos()
+            ->where('sexo', $sexo)
+            ->where('marca_min', '<=', $valor)
+            ->where('marca_max', '>=', $valor)
+            ->orderByDesc('puntuacion')
+            ->first();
 
-        return $tramo ? (float) $tramo->puntuacion : null;
+        return $baremo?->puntuacion;
     }
 }

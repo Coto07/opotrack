@@ -31,6 +31,7 @@ class AuthController extends Controller
         $datos = $request->validate([
             'name' => ['required', 'string', 'max:255'],
             'email' => ['required', 'email', 'max:255', 'unique:users,email'],
+            'sexo' => ['required', 'in:hombre,mujer'],
             'password' => ['required', 'string', 'min:8', 'confirmed'],
         ], $this->mensajes);
 

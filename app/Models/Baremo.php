@@ -7,7 +7,7 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class Baremo extends Model
 {
-    protected $fillable = ['prueba_fisica_id', 'marca_min', 'marca_max', 'puntuacion'];
+    protected $fillable = ['prueba_fisica_id', 'sexo', 'marca_min', 'marca_max', 'puntuacion'];
 
     protected $casts = [
         'marca_min' => 'decimal:2',
