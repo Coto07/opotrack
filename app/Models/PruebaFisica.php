@@ -38,4 +38,23 @@ class PruebaFisica extends Model
 
         return $baremo?->puntuacion;
     }
+
+    //Mostrar una marca con su formato (2:50, 7,00 s, 2,20 m...)
+    public function formatearMarca(float $valor): string
+    {
+        if ($valor >= 9999) {
+            return '—';
+        }
+
+                // Tiempos de un minuto o más en formato minutos:segundos
+        if ($this->unidad === 'segundos' && $valor >= 60) {
+            $minutos = intdiv((int) $valor, 60);
+            $segundos = round($valor - $minutos * 60);
+            return sprintf('%d:%02d', $minutos, $segundos);
+        }
+
+        $sufijos = ['segundos' => ' s', 'metros' => ' m', 'repeticiones' => ' rep.'];
+
+        return number_format($valor, 2, ',', '.') . ($sufijos[$this->unidad] ?? '');
+    }
 }

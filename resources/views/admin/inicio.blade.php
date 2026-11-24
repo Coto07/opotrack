@@ -24,4 +24,15 @@
             </div>
         </div>
     </div>
+
+    <div class="col-md-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h2 class="h5">Pruebas físicas</h2>
+                <p class="text-muted">Pruebas físicas y sus baremos para hombres y mujeres.</p>
+                <a href="{{ route('admin.pruebas-fisicas.index') }}" class="btn btn-primary">Gestionar pruebas</a>
+            </div>
+        </div>
+    </div>
+
 @endsection

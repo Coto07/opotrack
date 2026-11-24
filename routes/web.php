@@ -4,6 +4,8 @@ use App\Http\Controllers\AuthController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\Admin\TemaController;
 use App\Http\Controllers\Admin\PreguntaController;
+use App\Http\Controllers\Admin\PruebaFisicaController;
+use App\Http\Controllers\Admin\BaremoController;
 
 // La página principal lleva al panel (si no hay sesión, al login)
 Route::get('/', function () {
@@ -37,6 +39,16 @@ Route::middleware('auth')->group(function () {
         // CRUD de temas
         Route::resource('temas', TemaController::class)->except(['show']);
         Route::resource('preguntas', PreguntaController::class)->except(['show']);
+        
+        // CRUD de pruebas físicas
+        Route::resource('pruebas-fisicas', PruebaFisicaController::class)
+        ->parameters(['pruebas-fisicas' => 'prueba']);
+
+        // Tramos del baremo de cada prueba
+        Route::resource('pruebas-fisicas.baremos', BaremoController::class)
+            ->parameters(['pruebas-fisicas' => 'prueba'])
+            ->except(['index', 'show'])
+            ->shallow();
     });
 
     
