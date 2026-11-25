@@ -17,7 +17,7 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1.Roles
-        $this->call([RolSeeder::class, PruebaFisicaSeeder::class]);
+        $this->call([RolSeeder::class, PruebaFisicaSeeder::class, PreguntaSeeder::class]);
 
     // 2. Usuario administrador inicial
         $admin = User::firstOrNew(['email' => 'admin@opotrack.test']);
