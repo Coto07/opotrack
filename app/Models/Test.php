@@ -27,7 +27,7 @@ class Test extends Model
     }
 
     //Relación N:M con preguntas a través de la tabla intermedia test_pregunta
-     public function preguntas(): BelongsToMany
+    public function preguntas(): BelongsToMany
     {
         return $this->belongsToMany(Pregunta::class, 'test_pregunta')
             ->withPivot('opcion_id', 'es_correcta')

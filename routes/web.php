@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\TemaController;
 use App\Http\Controllers\Admin\PreguntaController;
 use App\Http\Controllers\Admin\PruebaFisicaController;
 use App\Http\Controllers\Admin\BaremoController;
+use App\Http\Controllers\TestController;
 
 // La página principal lleva al panel (si no hay sesión, al login)
 Route::get('/', function () {
@@ -29,6 +30,12 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard', function () {
         return view('dashboard');
     })->name('dashboard');
+
+    // Tests del opositor
+    Route::get('/tests/nuevo', [TestController::class, 'create'])->name('tests.create');
+    Route::post('/tests', [TestController::class, 'store'])->name('tests.store');
+    Route::get('/tests/{test}', [TestController::class, 'show'])->name('tests.show');
+    Route::post('/tests/{test}/corregir', [TestController::class, 'corregir'])->name('tests.corregir');
 
     // ---------- Solo para ADMINISTRADORES ----------
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

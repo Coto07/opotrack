@@ -19,6 +19,7 @@
                 <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-2">
                     @auth
                         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Inicio</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('tests.create') }}">Hacer test</a></li>
                         @if (auth()->user()->esAdmin())
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.inicio') }}">Administración</a></li>
                         @endif
