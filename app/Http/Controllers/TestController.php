@@ -68,7 +68,7 @@ class TestController extends Controller
         return redirect()->route('tests.show', $test);
     }
 
-    // PANTALLA DEL TEST
+    // Pantalla del test o del resultado, si ya está corregido
     public function show(Request $request, Test $test)
     {
         // Un opositor solo puede ver SUS test
@@ -85,13 +85,71 @@ class TestController extends Controller
             $pregunta->setRelation('opciones', $pregunta->opciones->shuffle($test->id + $pregunta->id));
         }
 
+        // Si ya tiene nota, se enseña el resultado en vez del test
+        if ($test->nota !== null) {
+            return view('tests.resultado', compact('test', 'preguntas'));
+        }
+
         return view('tests.show', compact('test', 'preguntas'));
     }
 
-    // Corregir
+    // Corregir el test
     public function corregir(Request $request, Test $test)
     {
-        return back()->with('error', 'La corrección todavía no está hecha.');
+        abort_if($test->user_id !== $request->user()->id, 403, 'Este test no es tuyo');
+    
+
+    // Un test ya corregido no se puede volver a enviar
+    if ($test->nota !== null) {
+        return redirect()->route('tests.show', $test)->with('error', 'Este test ya está corregido');
+    }
+
+    // Lo que llega del formulario: [id de la pregunta => id de la opción elegida]
+    $respuestas = $request->input('respuestas', []);
+    if (! is_array($respuestas)) {
+        $respuestas = [];
+    }
+
+    $preguntas = $test->preguntas()->with('opciones')->get();
+    $aciertos = 0;
+    $fallos = 0;
+    $enBlanco = 0;
+    $filas = [];
+
+    foreach ($preguntas as $pregunta) {
+        $opcionId = $respuestas[$pregunta->id] ?? null;
+
+        // La opción solo vale si es de esta pregunta
+        $opcion = $opcionId ? $pregunta->opciones->firstWhere('id', (int) $opcionId) : null;
+
+        if (! $opcion) {
+            $enBlanco++;
+            $esCorrecta = false;
+        } elseif ($opcion->es_correcta) {
+            $aciertos++;
+            $esCorrecta = true;
+        } else {
+            $fallos++;
+            $esCorrecta = false;
+        }
+
+        $filas[$pregunta->id] = ['opcion_id' => $opcion?->id, 'es_correcta' => $esCorrecta];
+    }
+
+    // Se guarda todo junto, es decir, las respuestas de cada pregunta y la nota del test
+    DB::transaction(function () use ($test, $filas, $aciertos, $fallos, $enBlanco) {
+            foreach ($filas as $preguntaId => $datos) {
+                $test->preguntas()->updateExistingPivot($preguntaId, $datos);
+            }
+
+            $test->aciertos = $aciertos;
+            $test->fallos = $fallos;
+            $test->en_blanco = $enBlanco;
+            $test->nota = $test->calcularNota();
+            $test->save();
+        });
+
+    return redirect()->route('tests.show', $test)->with('exito', 'Test corregido');
+    
     }
 }
-

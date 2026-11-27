@@ -40,7 +40,7 @@ class Test extends Model
         return $this->hasMany(TestPregunta::class);
     }
 
-    //Nota sobre 10: cada fallo resta medio acierto, las preguntas en blanco no puntúan
+    //Nota sobre 10: cada acierto suma 1 y cada fallo resta 0,5, las preguntas en blanco no restan
     public function calcularNota(): float
     {
         $total = $this->aciertos + $this->fallos + $this->en_blanco;
@@ -49,8 +49,8 @@ class Test extends Model
             return 0;
         }
 
-        $puntos = $this->aciertos - ($this->fallos / 2);
+        $nota = ($this->aciertos - $this->fallos / 2) / $total * 10;
 
-        return round(($puntos / $total) * 10, 2);
+        return round(max(0, $nota), 2);
     }
 }
