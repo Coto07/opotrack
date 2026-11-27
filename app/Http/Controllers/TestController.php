@@ -79,10 +79,13 @@ class TestController extends Controller
         $preguntas = $test->preguntas()
             ->with('opciones')
             ->get()
-            ->shuffle($test->id);
+            ->sortBy(fn ($pregunta) => crc32($test->id . '-' . $pregunta->id))
+            ->values();
 
         foreach ($preguntas as $pregunta) {
-            $pregunta->setRelation('opciones', $pregunta->opciones->shuffle($test->id + $pregunta->id));
+            $pregunta->setRelation('opciones', $pregunta->opciones
+                ->sortBy(fn ($opcion) => crc32($test->id . '-' . $opcion->id))
+                ->values());
         }
 
         // Si ya tiene nota, se enseña el resultado en vez del test
