@@ -9,7 +9,11 @@ use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
 class TestController extends Controller
+
 {
+    // Tiempo que hay para cada pregunta
+    private const SEGUNDOS_POR_PREGUNTA = 60;
+
     private array $mensajes = [
         'tema_id.required' => 'Elige un tema.',
         'tema_id.exists' => 'El tema elegido no existe.',
@@ -93,7 +97,11 @@ class TestController extends Controller
             return view('tests.resultado', compact('test', 'preguntas'));
         }
 
-        return view('tests.show', compact('test', 'preguntas'));
+        // Tiempo restante calculado en el SERVIDOR desde que se creó el test
+        // (así si recargas la página el reloj no vuelve a empezar)
+        $limite = $preguntas->count() * self::SEGUNDOS_POR_PREGUNTA;
+        $restantes = max(0, $limite - (int) $test->created_at->diffInSeconds(now()));
+        return view('tests.show', compact('test', 'preguntas', 'restantes'));
     }
 
     // Corregir el test
@@ -104,6 +112,13 @@ class TestController extends Controller
 
     // Un test ya corregido no se puede volver a enviar
     if ($test->nota !== null) {
+        if ($request->expectsJson()) {
+            return response()->json([
+                'mensaje' => 'Este test ya esta corregido',
+                'url' => route('tests.show', $test),
+            ], 409);
+        }
+
         return redirect()->route('tests.show', $test)->with('error', 'Este test ya está corregido');
     }
 
@@ -148,11 +163,26 @@ class TestController extends Controller
             $test->aciertos = $aciertos;
             $test->fallos = $fallos;
             $test->en_blanco = $enBlanco;
+            // El tiempo también lo calcula el servidor (no se fía del navegador)
+            $limite = count($filas) * self::SEGUNDOS_POR_PREGUNTA;
+            $test->tiempo_segundos = min((int) $test->created_at->diffInSeconds(now()), $limite);
             $test->nota = $test->calcularNota();
             $test->save();
         });
 
-    return redirect()->route('tests.show', $test)->with('exito', 'Test corregido');
+                // Si viene por AJAX se responde con JSON; si no, se redirige como antes
+        if ($request->expectsJson()) {
+            return response()->json([
+                'nota' => number_format($test->nota, 2, ',', '.'),
+                'aprobado' => $test->nota >= 5,
+                'aciertos' => $aciertos,
+                'fallos' => $fallos,
+                'en_blanco' => $enBlanco,
+                'url' => route('tests.show', $test),
+            ]);
+        }
+
+        return redirect()->route('tests.show', $test)->with('exito', 'Test corregido.');
     
     }
 }

@@ -43,7 +43,7 @@
                 </div>
 
                 <p class="small text-muted">
-                    Cada acierto suma 1 punto y cada fallo resta 0,5. Las preguntas en blanco no restan.
+    Tienes 1 minuto por pregunta. Cada acierto suma 1 punto y cada fallo resta 0,5. Las preguntas en blanco no restan.
                 </p>
 
                 <button type="submit" class="btn btn-dark w-100">Empezar test</button>

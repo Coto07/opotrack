@@ -18,6 +18,10 @@
                 <span class="text-muted">— {{ $test->en_blanco }} en blanco</span>
             </div>
 
+            @if ($test->tiempo_segundos !== null)
+                <p class="small text-muted mb-3">Tiempo: {{ gmdate('i:s', $test->tiempo_segundos) }}</p>
+            @endif
+
             <div class="d-flex justify-content-center gap-2">
                 {{-- Repetir: crea otro test del mismo tema con el mismo nº de preguntas --}}
                 <form method="POST" action="{{ route('tests.store') }}">
