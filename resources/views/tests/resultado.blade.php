@@ -8,7 +8,7 @@
     {{-- Resumen --}}
     <div class="card mb-4 shadow-sm">
         <div class="card-body text-center p-4">
-            <p class="text-muted mb-1">Tema {{ $test->tema->numero }}: {{ $test->tema->titulo }}</p>
+            <p class="text-muted mb-1">{{ $test->titulo() }}</p>
             <p class="display-4 fw-bold mb-2 {{ $test->nota >= 5 ? 'text-success' : 'text-danger' }}">
                 {{ number_format($test->nota, 2, ',', '.') }}
             </p>
@@ -26,9 +26,12 @@
                 {{-- Repetir: crea otro test del mismo tema con el mismo nº de preguntas --}}
                 <form method="POST" action="{{ route('tests.store') }}">
                     @csrf
-                    <input type="hidden" name="tema_id" value="{{ $test->tema_id }}">
+                    <input type="hidden" name="tipo" value="{{ $test->tipo }}">
+                    @if ($test->tipo === 'tema')
+                        <input type="hidden" name="tema_id" value="{{ $test->tema_id }}">
+                    @endif
                     <input type="hidden" name="num_preguntas" value="{{ in_array($preguntas->count(), [5, 10, 20]) ? $preguntas->count() : 10 }}">
-                    <button type="submit" class="btn btn-dark">Repetir tema</button>
+                    <button type="submit" class="btn btn-dark">Repetir</button>
                 </form>
                 <a href="{{ route('tests.create') }}" class="btn btn-outline-dark">Otro test</a>
             </div>
@@ -45,6 +48,11 @@
 
         <div class="card mb-3 {{ $borde }}">
             <div class="card-body">
+                @if ($test->tipo !== 'tema')
+                    <small class="text-muted d-block mb-1">
+                        Tema {{ $pregunta->tema->numero }} ({{ $pregunta->tema->tipo === 'general' ? 'general' : 'específico' }})
+                    </small>
+                @endif
                 <div class="d-flex justify-content-between align-items-start mb-3">
                     <p class="fw-semibold mb-0 me-3">{{ $loop->iteration }}. {{ $pregunta->enunciado }}</p>
                     @if ($estado === 'acierto')

@@ -53,4 +53,14 @@ class Test extends Model
 
         return round(max(0, $nota), 2);
     }
+
+    // Título que se enseña en la pantalla del test y del resultado
+    public function titulo(): string
+    {
+        return match ($this->tipo) {
+            'simulacro' => 'Simulacro',
+            'repaso' => 'Repaso de fallos',
+            default => 'Tema' . $this->tema?->numero . ': ' . $this->tema?->titulo,
+        };
+    }
 }

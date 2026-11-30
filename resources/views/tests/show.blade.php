@@ -9,7 +9,7 @@
     <div class="card shadow-sm mb-3 sticky-top" style="top: 8px;">
         <div class="card-body py-2 d-flex justify-content-between align-items-center">
             <div>
-                <div class="fw-semibold">Tema {{ $test->tema->numero }}: {{ $test->tema->titulo }}</div>
+                <div class="fw-semibold">{{ $test->titulo() }}</div>
                 <small class="text-muted">
                     Respondidas: <span id="respondidas">0</span> de {{ $preguntas->count() }}
                 </small>
