@@ -8,6 +8,7 @@ use App\Http\Controllers\Admin\PruebaFisicaController;
 use App\Http\Controllers\Admin\BaremoController;
 use App\Http\Controllers\TestController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\MarcaController;
 
 // La página principal lleva al panel (si no hay sesión, al login)
 Route::get('/', function () {
@@ -36,6 +37,11 @@ Route::middleware('auth')->group(function () {
     Route::post('/tests', [TestController::class, 'store'])->name('tests.store');
     Route::get('/tests/{test}', [TestController::class, 'show'])->name('tests.show');
     Route::post('/tests/{test}/corregir', [TestController::class, 'corregir'])->name('tests.corregir');
+
+    // Marcas de pruebas físicas del opositor
+    Route::get('/marcas', [MarcaController::class, 'index'])->name('marcas.index');
+    Route::post('/marcas', [MarcaController::class, 'store'])->name('marcas.store');
+    Route::delete('/marcas/{marca}', [MarcaController::class, 'destroy'])->name('marcas.destroy');
 
     // ---------- Solo para ADMINISTRADORES ----------
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {
