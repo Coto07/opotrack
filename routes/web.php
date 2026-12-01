@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\PreguntaController;
 use App\Http\Controllers\Admin\PruebaFisicaController;
 use App\Http\Controllers\Admin\BaremoController;
 use App\Http\Controllers\TestController;
+use App\Http\Controllers\DashboardController;
 
 // La página principal lleva al panel (si no hay sesión, al login)
 Route::get('/', function () {
@@ -27,11 +28,10 @@ Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     // Panel del opositor
-    Route::get('/dashboard', function () {
-        return view('dashboard');
-    })->name('dashboard');
+    Route::get('/dashboard', [DashboardController::class, 'index'])->name('dashboard');
 
     // Tests del opositor
+    Route::get('/tests', [TestController::class, 'index'])->name('tests.index');
     Route::get('/tests/nuevo', [TestController::class, 'create'])->name('tests.create');
     Route::post('/tests', [TestController::class, 'store'])->name('tests.store');
     Route::get('/tests/{test}', [TestController::class, 'show'])->name('tests.show');

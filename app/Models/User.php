@@ -11,6 +11,8 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 
 #[Fillable(['name', 'email', 'password', 'sexo'])]
 #[Hidden(['password', 'remember_token'])]
@@ -61,5 +63,24 @@ class User extends Authenticatable
     public function esAdmin(): bool
     {
         return $this->rol?->nombre === 'admin';
+    }
+
+    // Preguntas que ha fallado y no ha vuelto a acertar después
+    public function preguntasFalladas(): Collection
+    {
+        // Todas sus respuestas (sin contar las en blanco), de la más antigua a la más nueva
+        $respuestas = DB::table('test_pregunta')
+        ->join('tests', 'tests.id', '=', 'test_pregunta.test_id')
+        ->where('tests.user_id', $this->id)
+        ->whereNotNull('tests.nota')
+        ->whereNotNull('test_pregunta.opcion_id')
+        ->orderBy('tests.id')
+        ->get(['test_pregunta.pregunta_id', 'test_pregunta.es_correcta']);
+
+        // keyBy se queda con la última respuesta de cada pregunta
+        return $respuestas
+        ->keyBy('pregunta_id')
+        ->filter(fn($fila) => ! $fila->es_correcta)
+        ->keys();
     }
 }

@@ -60,7 +60,7 @@ class Test extends Model
         return match ($this->tipo) {
             'simulacro' => 'Simulacro',
             'repaso' => 'Repaso de fallos',
-            default => 'Tema' . $this->tema?->numero . ': ' . $this->tema?->titulo,
+            default => 'Tema ' . $this->tema?->numero . ': ' . $this->tema?->titulo,
         };
     }
 }

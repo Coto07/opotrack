@@ -20,6 +20,8 @@
                     @auth
                         <li class="nav-item"><a class="nav-link" href="{{ route('dashboard') }}">Inicio</a></li>
                         <li class="nav-item"><a class="nav-link" href="{{ route('tests.create') }}">Hacer test</a></li>
+                        <li class="nav-item"><a class="nav-link" href="{{ route('tests.index') }}">Historial</a></li>
+                        
                         @if (auth()->user()->esAdmin())
                             <li class="nav-item"><a class="nav-link" href="{{ route('admin.inicio') }}">Administración</a></li>
                         @endif

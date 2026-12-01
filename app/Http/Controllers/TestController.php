@@ -6,7 +6,6 @@ use App\Models\Pregunta;
 use App\Models\Tema;
 use App\Models\Test;
 use Illuminate\Http\Request;
-use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Validation\Rule;
 
@@ -24,6 +23,18 @@ class TestController extends Controller
         'num_preguntas.in' => 'El número de preguntas no es válido.',
     ];
 
+    // Historial: todos los test del usuario, del más nuevo al más antiguo
+    public function index(Request $request)
+    {
+        $tests = $request->user()->tests()
+        ->with('tema')
+        ->withCount('preguntas')
+        ->latest()
+        ->paginate(15);
+
+        return view('tests.index', compact('tests'));
+    }
+
     // Pantalla para elegir el tipo de test
     public function create(Request $request)
     {
@@ -35,7 +46,7 @@ class TestController extends Controller
             ->filter(fn ($tema) => $tema->preguntas_count > 0);
 
         $totalPreguntas = Pregunta::count();
-        $numFalladas = $this->preguntasFalladas($request->user()->id)->count();
+        $numFalladas = $request->user()->preguntasFalladas()->count();
 
         return view('tests.create', compact('temas', 'totalPreguntas', 'numFalladas'));
     }
@@ -55,7 +66,7 @@ class TestController extends Controller
         $preguntaIds = match ($datos['tipo']) {
             'tema' => Pregunta::where('tema_id', $datos['tema_id'])->inRandomOrder()->limit($n)->pluck('id'),
             'simulacro' => Pregunta::inRandomOrder()->limit($n)->pluck('id'),
-            'repaso' => $this->preguntasFalladas($request->user()->id)->shuffle()->take($n)->values(),
+            'repaso' => $request->user()->preguntasFalladas()->shuffle()->take($n)->values(),
         };
 
         if ($preguntaIds->isEmpty()) {
@@ -202,23 +213,5 @@ class TestController extends Controller
         return redirect()->route('tests.show', $test)->with('exito', 'Test corregido.');
     }
 
-    // Preguntas que el usuario ha fallado y no ha vuelto a acertar después
-    private function preguntasFalladas(int $userId): Collection
-    {
-        // Todas sus respuestas (sin contar las en blanco), de la más antigua a la más nueva
-        $respuestas = DB::table('test_pregunta')
-            ->join('tests', 'tests.id', '=', 'test_pregunta.test_id')
-            ->where('tests.user_id', $userId)
-            ->whereNotNull('tests.nota')
-            ->whereNotNull('test_pregunta.opcion_id')
-            ->orderBy('tests.id')
-            ->get(['test_pregunta.pregunta_id', 'test_pregunta.es_correcta']);
-
-        // keyBy se queda con la ÚLTIMA respuesta de cada pregunta
-        // (si la fallaste y luego la acertaste, cuenta como acertada)
-        return $respuestas
-            ->keyBy('pregunta_id')
-            ->filter(fn ($fila) => ! $fila->es_correcta)
-            ->keys();
-    }
+    
 }
