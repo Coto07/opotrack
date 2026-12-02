@@ -55,6 +55,8 @@ class DashboardController extends Controller
         // Últimos 5 test (también los que están sin terminar)
         $recientes = $user->tests()->with('tema')->latest()->take(5)->get();
 
-        return view('dashboard', compact('resumen', 'evolucion', 'porTema', 'recientes'));
+        // Progreso del temario (la misma barra que en "Mi temario")
+        $temario = $user->resumenTemario();
+        return view('dashboard', compact('resumen', 'evolucion', 'porTema', 'recientes', 'temario'));
     }
 }

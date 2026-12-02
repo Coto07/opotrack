@@ -83,4 +83,23 @@ class User extends Authenticatable
         ->filter(fn($fila) => ! $fila->es_correcta)
         ->keys();
     }
+
+    // Resumen del progreso del temario: cuántos temas tiene dominados, en estudio y pendientes
+    public function resumenTemario(): array
+    {
+        $total = Tema::count();
+        $estados = $this->progresoTema()->pluck('estado');
+
+        $dominados = $estados->filter(fn ($estado) => $estado === 'dominado')->count();
+        $enEstudio = $estados->filter(fn ($estado) => $estado === 'en_estudio')->count();
+
+        return [
+            'total' => $total,
+            'dominados' => $dominados,
+            'en_estudio' => $enEstudio,
+            // Los temas que no ha marcado nunca también cuentan como pendientes
+            'pendientes' => $total - $dominados - $enEstudio,
+            'porcentaje' => $total > 0 ? round($dominados / $total * 100) : 0,
+        ];
+    }
 }

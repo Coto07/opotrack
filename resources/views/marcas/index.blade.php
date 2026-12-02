@@ -45,9 +45,11 @@
                 <button type="submit" class="btn btn-dark w-100">Guardar</button>
             </div>
         </form>
-        <p class="small text-muted mb-0 mt-2">
-            Los puntos se calculan con el baremo de {{ auth()->user()->sexo === 'mujer' ? 'mujeres' : 'hombres' }}.
-        </p>
+                @if (auth()->user()->sexo)
+            <p class="small text-muted mb-0 mt-2">
+                Los puntos se calculan con el baremo de {{ auth()->user()->sexo === 'mujer' ? 'mujeres' : 'hombres' }}.
+            </p>
+        @endif
     </div>
 </div>
 

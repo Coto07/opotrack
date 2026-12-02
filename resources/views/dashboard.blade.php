@@ -36,6 +36,23 @@
     </div>
 </div>
 
+{{-- Progreso del temario --}}
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+            <span class="fw-semibold">Progreso del temario</span>
+            <a href="{{ route('temario.index') }}" class="small">Ver temario</a>
+        </div>
+        <div class="progress" style="height: 20px;" role="progressbar"
+             aria-valuenow="{{ $temario['porcentaje'] }}" aria-valuemin="0" aria-valuemax="100">
+            <div class="progress-bar bg-success" style="width: {{ $temario['porcentaje'] }}%">{{ $temario['porcentaje'] }} %</div>
+        </div>
+        <div class="small text-muted mt-2">
+            {{ $temario['dominados'] }} de {{ $temario['total'] }} temas dominados · {{ $temario['en_estudio'] }} en estudio
+        </div>
+    </div>
+</div>
+
 @if ($resumen['tests'] === 0)
     <div class="card"><div class="card-body text-center text-muted py-5">
         Todavía no has terminado ningún test. Cuando hagas alguno, aquí verás tu evolución.
