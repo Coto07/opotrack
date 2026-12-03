@@ -57,6 +57,9 @@ class DashboardController extends Controller
 
         // Progreso del temario (la misma barra que en "Mi temario")
         $temario = $user->resumenTemario();
-        return view('dashboard', compact('resumen', 'evolucion', 'porTema', 'recientes', 'temario'));
+        
+        // Sesiones de estudio planificadas para hoy
+        $hoy = $user->sesionesEstudio()->with('tema')->whereDate('fecha', today())->get();
+        return view('dashboard', compact('resumen', 'evolucion', 'porTema', 'recientes', 'temario', 'hoy'));
     }
 }

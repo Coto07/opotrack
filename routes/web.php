@@ -10,6 +10,7 @@ use App\Http\Controllers\TestController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\MarcaController;
 use App\Http\Controllers\TemarioController;
+use App\Http\Controllers\CalendarioController;
 
 // La página principal lleva al panel (si no hay sesión, al login)
 Route::get('/', function () {
@@ -47,6 +48,12 @@ Route::middleware('auth')->group(function () {
     // Progreso del temario
     Route::get('/temario', [TemarioController::class, 'index'])->name('temario.index');
     Route::put('/temario/{tema}', [TemarioController::class, 'update'])->name('temario.update');
+
+    // Calendario de estudio
+    Route::get('/calendario', [CalendarioController::class, 'index'])->name('calendario.index');
+    Route::post('/calendario', [CalendarioController::class, 'store'])->name('calendario.store');
+    Route::patch('/calendario/{sesion}', [CalendarioController::class, 'completar'])->name('calendario.completar');
+    Route::delete('/calendario/{sesion}', [CalendarioController::class, 'destroy'])->name('calendario.destroy');
 
     // ---------- Solo para ADMINISTRADORES ----------
     Route::middleware('admin')->prefix('admin')->name('admin.')->group(function () {

@@ -53,6 +53,24 @@
     </div>
 </div>
 
+{{-- Lo que toca estudiar hoy según el calendario --}}
+<div class="card mb-4">
+    <div class="card-body">
+        <div class="d-flex justify-content-between mb-2">
+            <span class="fw-semibold">Hoy toca estudiar</span>
+            <a href="{{ route('calendario.index') }}" class="small">Ver calendario</a>
+        </div>
+        @forelse ($hoy as $sesion)
+            <div class="small {{ $sesion->completada ? 'text-decoration-line-through text-muted' : '' }}">
+                {{ $sesion->completada ? '✔' : '○' }}
+                Tema {{ $sesion->tema->numero }} ({{ $sesion->tema->tipo === 'general' ? 'G' : 'E' }}): {{ $sesion->tema->titulo }}
+            </div>
+        @empty
+            <div class="small text-muted">No tienes nada planificado para hoy.</div>
+        @endforelse
+    </div>
+</div>
+
 @if ($resumen['tests'] === 0)
     <div class="card"><div class="card-body text-center text-muted py-5">
         Todavía no has terminado ningún test. Cuando hagas alguno, aquí verás tu evolución.
