@@ -76,5 +76,7 @@ Route::middleware('auth')->group(function () {
             ->shallow();
     });
 
+// Cualquier dirección que no exista pasa por aquí, así el 404 también sabe quién ha iniciado sesión
+    Route::fallback(fn () => abort(404));
     
 });
