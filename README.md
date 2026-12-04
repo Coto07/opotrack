@@ -1,58 +1,82 @@
-<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
+# OpoTrack
 
-<p align="center">
-<a href="https://github.com/laravel/framework/actions"><img src="https://github.com/laravel/framework/workflows/tests/badge.svg" alt="Build Status"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/dt/laravel/framework" alt="Total Downloads"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/v/laravel/framework" alt="Latest Stable Version"></a>
-<a href="https://packagist.org/packages/laravel/framework"><img src="https://img.shields.io/packagist/l/laravel/framework" alt="License"></a>
-</p>
+<!-- Escribe aquí 2 o 3 frases con tus palabras: qué es OpoTrack y para quién es. -->
+OpoTrack básicamente es una aplicación que sirve para ver tu progreso real en la oposición que te estés preparando. Va a servir para ver tus resultados de aprendizaje en los test y ver tus resultados en las pruebas físicas, y ver si vas evolucionando. Está dirigida a opositores.
 
-## About Laravel
+Proyecto final del CFGS de Desarrollo de Aplicaciones Web (Ilerna, 1S2627).
+Autor: David Del Coto Ramón.
 
-Laravel is a web application framework with expressive, elegant syntax. We believe development must be an enjoyable and creative experience to be truly fulfilling. Laravel takes the pain out of development by easing common tasks used in many web projects, such as:
+## Tecnologías
 
-- [Simple, fast routing engine](https://laravel.com/docs/routing).
-- [Powerful dependency injection container](https://laravel.com/docs/container).
-- Multiple back-ends for [session](https://laravel.com/docs/session) and [cache](https://laravel.com/docs/cache) storage.
-- Expressive, intuitive [database ORM](https://laravel.com/docs/eloquent).
-- Database agnostic [schema migrations](https://laravel.com/docs/migrations).
-- [Robust background job processing](https://laravel.com/docs/queues).
-- [Real-time event broadcasting](https://laravel.com/docs/broadcasting).
+- PHP 8.4 y Laravel 13
+- MySQL 8
+- Blade, Bootstrap 5 y Chart.js (compilados con Vite)
+- JavaScript (fetch / AJAX)
+- Docker y Docker Compose
 
-Laravel is accessible, powerful, and provides tools required for large, robust applications.
+## Instalación con Docker (recomendada)
 
-## Learning Laravel
-
-Laravel has the most extensive and thorough [documentation](https://laravel.com/docs) and video tutorial library of all modern web application frameworks, making it a breeze to get started with the framework.
-
-In addition, [Laracasts](https://laracasts.com) contains thousands of video tutorials on a range of topics including Laravel, modern PHP, unit testing, and JavaScript. Boost your skills by digging into our comprehensive video library.
-
-You can also watch bite-sized lessons with real-world projects on [Laravel Learn](https://laravel.com/learn), where you will be guided through building a Laravel application from scratch while learning PHP fundamentals.
-
-## Agentic Development
-
-Laravel's predictable structure and conventions make it ideal for AI coding agents like Claude Code, Cursor, and GitHub Copilot. Install [Laravel Boost](https://laravel.com/docs/ai) to supercharge your AI workflow:
+Requisitos: Docker Desktop.
 
 ```bash
-composer require laravel/boost --dev
-
-php artisan boost:install
+docker compose up --build
 ```
 
-Boost provides your agent 15+ tools and skills that help agents build Laravel applications while following best practices.
+La primera vez tarda unos minutos. Cuando en la terminal aparezca
+`OpoTrack listo en http://localhost:8080`, abre esa dirección en el navegador.
 
-## Contributing
+El contenedor crea solo las tablas y los datos iniciales (roles, preguntas,
+pruebas físicas con sus baremos, administrador y usuario de demostración).
 
-Thank you for considering contributing to the Laravel framework! The contribution guide can be found in the [Laravel documentation](https://laravel.com/docs/contributions).
+- Parar: `docker compose down`
+- Parar y borrar la base de datos: `docker compose down -v`
 
-## Code of Conduct
+## Instalación sin Docker
 
-In order to ensure that the Laravel community is welcoming to all, please review and abide by the [Code of Conduct](https://laravel.com/docs/contributions#code-of-conduct).
+Requisitos: PHP 8.4, Composer, Node.js y MySQL.
 
-## Security Vulnerabilities
+```bash
+composer install
+npm install
+cp .env.example .env
+php artisan key:generate
+```
 
-If you discover a security vulnerability within Laravel, please send an e-mail to Taylor Otwell via [taylor@laravel.com](mailto:taylor@laravel.com). All security vulnerabilities will be promptly addressed.
+En el `.env`, configura la base de datos:
 
-## License
+```
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=opotrack
+DB_USERNAME=root
+DB_PASSWORD=tu_contraseña
+APP_LOCALE=es
+```
 
-The Laravel framework is open-sourced software licensed under the [MIT license](https://opensource.org/licenses/MIT).
+Crea la base de datos `opotrack` en MySQL y después:
+
+```bash
+php artisan migrate --seed
+npm run dev
+php artisan serve
+```
+
+La aplicación queda en `http://127.0.0.1:8000`.
+
+## Usuarios de prueba
+
+| Rol | Correo | Contraseña |
+|---|---|---|
+| Administrador | admin@opotrack.test | admin1234 |
+| Opositor (con datos de demostración) | demo@opotrack.test | demo1234 |
+
+## Estructura principal
+
+- `app/Http/Controllers`: controladores (los del administrador, en `Admin/`)
+- `app/Models`: modelos Eloquent
+- `database/migrations`: estructura de la base de datos
+- `database/seeders`: datos iniciales y de demostración
+- `resources/views`: vistas Blade
+- `routes/web.php`: rutas de la aplicación
+- `docker/` y `Dockerfile`: despliegue con Docker

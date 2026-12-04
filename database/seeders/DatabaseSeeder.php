@@ -17,7 +17,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         // 1.Roles
-        $this->call([RolSeeder::class, PruebaFisicaSeeder::class, PreguntaSeeder::class]);
         $this->call([RolSeeder::class, PruebaFisicaSeeder::class, PreguntaSeeder::class, DemoSeeder::class]);
 
     // 2. Usuario administrador inicial

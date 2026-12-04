@@ -1,0 +1,35 @@
+services:
+  app:
+    build: .
+    container_name: opotrack-app
+    ports:
+      - "8080:80"          # la app se abre en http://localhost:8080
+    environment:
+      APP_NAME: OpoTrack
+      APP_ENV: production
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8080
+      APP_LOCALE: es
+      APP_FAKER_LOCALE: es_ES
+      DB_CONNECTION: mysql
+      DB_HOST: db          # el nombre del otro contenedor
+      DB_PORT: 3306
+      DB_DATABASE: opotrack
+      DB_USERNAME: opotrack
+      DB_PASSWORD: opotrack
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    container_name: opotrack-db
+    environment:
+      MYSQL_DATABASE: opotrack
+      MYSQL_USER: opotrack
+      MYSQL_PASSWORD: opotrack
+      MYSQL_ROOT_PASSWORD: root
+    volumes:
+      - datos-mysql:/var/lib/mysql   # los datos se guardan aunque se apague el contenedor
+
+volumes:
+  datos-mysql:
